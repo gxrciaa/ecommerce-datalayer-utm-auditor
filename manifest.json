@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "E-commerce DataLayer & UTM Auditor",
+  "version": "1.0.0",
+  "description": "Auditor em tempo real de eventos GA4 no dataLayer e persistência de UTMs para e-commerce.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Auditar DataLayer & UTMs"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
